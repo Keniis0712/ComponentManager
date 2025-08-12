@@ -1,0 +1,37 @@
+<div class="px-3 mb-3 pt-3">
+  <form class="gap-2" id="search-form" autocomplete="off">
+    <div class="d-flex align-items-center gap-2 mb-1">
+      <div class="d-flex align-items-center gap-1">
+        <input type="text" class="form-control form-control-sm footprint-input" id="footprint-input" placeholder="封装/Footprint" />
+        <select class="form-select form-select-sm footprint-mode" id="footprint-mode">
+          <option value="exact">精确</option>
+          <option value="fuzzy">模糊</option>
+        </select>
+      </div>
+      <div class="d-flex align-items-center gap-1">
+        <input type="text" class="form-control form-control-sm name-input" id="name-input" placeholder="名称" />
+        <select class="form-select form-select-sm name-mode" id="name-mode">
+          <option value="exact">精确</option>
+          <option value="fuzzy">模糊</option>
+        </select>
+      </div>
+      <div class="d-flex align-items-center gap-1">
+        <input type="text" class="form-control form-control-sm" id="identifier-input" placeholder="标识符/Identifier" />
+        <select class="form-select form-select-sm" id="identifier-mode">
+          <option value="exact">精确</option>
+          <option value="fuzzy">模糊</option>
+        </select>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <div class="d-flex align-items-center gap-1">
+        <select class="form-select" id="category-select">
+            <option value="">全部类别</option>
+        </select>
+      </div>
+      <button class="btn btn-outline-secondary search-btn" id="search-component">搜索</button>
+      <button class="btn btn-outline-info" id="refresh-category" type="button">刷新类别</button>
+    </div>
+  </form>
+</div>
+<div class="component-search-list flex-grow-1 overflow-auto px-3"></div>

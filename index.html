@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data:;" />
+  <meta http-equiv="X-Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data:;" />
+  <title>元件管理系统</title>
+  <link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="./style.css" rel="stylesheet" />
+</head>
+
+<body>
+  <nav class="navbar navbar-dark bg-dark px-3 d-flex align-items-center justify-content-between">
+    <span class="navbar-brand mb-0 h1">元件管理系统</span>
+    <button id="manage-component" class="btn btn-outline-light btn-sm ms-2">管理元件</button>
+  </nav>
+  <div class="container-fluid main-container">
+    <!-- 通知弹窗区域 -->
+    <div id="alert-area" class="px-4"></div>
+    <div class="mb-2 d-flex gap-2 flex-nowrap px-4">
+      <button class="btn btn-success btn-sm" id="add-row">添加行</button>
+      <button class="btn btn-danger btn-sm" id="del-row">删除行</button>
+      <button class="btn btn-success btn-sm" id="add-col">添加列</button>
+      <button class="btn btn-danger btn-sm" id="del-col">删除列</button>
+      <button class="btn btn-outline-success btn-sm mb-0" id="upload-csv-btn" type="button">上传CSV</button>
+      <input type="file" id="upload-csv" accept=".csv" hidden>
+      <button class="btn btn-outline-success btn-sm" id="mark-row">标记</button>
+      <button class="btn btn-outline-success btn-sm" id="auto-match">自动匹配</button>
+    </div>
+  <div class="row flex-nowrap h-100" id="split-container">
+      <div class="col-6 d-flex flex-column p-0 left-pane" id="left-pane">
+        <div class="custom-list-container flex-grow-1 mx-4 mb-4" id="custom-list-container">
+        </div>
+      </div>
+      <div id="resizer" class="resizer"></div>
+      <div class="col-6 d-flex flex-column border-end p-0 right-pane" id="right-pane">
+        <div class="component-list flex-grow-1 overflow-auto px-3">
+          <table id="component-table" class="table table-bordered table-sm mb-0">
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./split-resizer.js"></script>
+  <script src="./category-utils.js"></script>
+  <script src="./main-ui.js"></script>
+</body>
+
+</html>

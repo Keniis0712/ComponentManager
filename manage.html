@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;" />
+  <title>管理元件</title>
+  <link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="./style.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="container-fluid main-container">
+    <div class="row h-100 flex-nowrap" id="split-container">
+      <div class="col-6 d-flex flex-column border-end p-0 left-pane" id="left-pane">
+        <div id="component-search-include"></div>
+      </div>
+      <div id="resizer" class="resizer"></div>
+      <div class="col-6 d-flex flex-column p-0 right-pane" id="right-pane">
+        <div class="px-3 mb-3 pt-3">
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <button class="btn btn-success btn-sm" id="add-category">添加类别</button>
+            <button class="btn btn-danger btn-sm" id="delete-category">删除类别</button>
+          </div>
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <button class="btn btn-success btn-sm" id="add-component">添加元件</button>
+            <button class="btn btn-danger btn-sm" id="delete-component">删除元件</button>
+            <button class="btn btn-primary btn-sm" id="edit-component">修改元件</button>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-primary btn-sm" id="backup-database">导出数据库</button>
+            <button class="btn btn-primary btn-sm" id="load-database">导入数据库</button>
+          </div>
+        </div>
+        <!-- 通知弹窗区域 -->
+        <div id="alert-area" class="px-4"></div>
+        <!-- 添加类别弹窗 -->
+        <div class="modal fade" id="category-modal" tabindex="-1" aria-labelledby="category-modal-label"
+          aria-hidden="true">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="category-modal-label">添加类别</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+              </div>
+              <div class="modal-body">
+                <input type="text" class="form-control" id="category-input" placeholder="请输入新类别名称">
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-success" id="category-confirm">确定</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./split-resizer.js"></script>
+  <script src="./category-utils.js"></script>
+  <script src="./manage.js"></script>
+</body>
+
+</html>
